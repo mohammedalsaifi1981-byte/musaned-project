@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساند MUSANED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--surface:#fff;--surface2:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--primary:#1d4ed8;--primary-ink:#fff;--cyan:#0891b2;--ok:#059669;--ok-bg:#d1fae5;--warn:#b45309;--warn-bg:#fef3c7;--bad:#dc2626;--bad-bg:#fee2e2;--info-bg:#dbeafe;--shadow:0 1px 3px rgba(15,23,42,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#111b2e;--surface2:#16233a;--ink:#e6edf7;--muted:#93a4bd;--line:#243350;--primary:#60a5fa;--primary-ink:#0b1220;--cyan:#22d3ee;--ok:#34d399;--ok-bg:#064e3b;--warn:#fbbf24;--warn-bg:#451a03;--bad:#f87171;--bad-bg:#450a0a;--info-bg:#1e3a8a;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#111b2e;--surface2:#16233a;--ink:#e6edf7;--muted:#93a4bd;--line:#243350;--primary:#60a5fa;--primary-ink:#0b1220;--cyan:#22d3ee;--ok:#34d399;--ok-bg:#064e3b;--warn:#fbbf24;--warn-bg:#451a03;--bad:#f87171;--bad-bg:#450a0a;--info-bg:#1e3a8a;--shadow:none}
+*{box-sizing:border-box}
+html{direction:rtl}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:15px;line-height:1.6;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-block:0 40px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.demo{background:var(--warn-bg);color:var(--warn);border-radius:0 0 10px 10px;padding:6px 12px;font-size:12.5px;text-align:center}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-weight:800;font-size:19px;color:var(--primary);letter-spacing:.3px}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
+.sp{flex:1}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;font-weight:700}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;display:grid;place-items:center;font-weight:800;position:relative}
+.avatar i{position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#10b981;border:2px solid var(--bg)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:500}
+.nav button.on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.qa{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;font-weight:700}
+.qa:hover{border-color:var(--primary)}.qa .ic{font-size:30px;width:56px;height:56px;border-radius:16px;background:var(--info-bg);display:grid;place-items:center}
+.kpi{background:var(--surface2);border-radius:12px;padding:10px 12px}.kpi b{font-size:24px;display:block;color:var(--primary)}.kpi span{color:var(--muted);font-size:13px}
+.btn{border:0;background:var(--primary);color:var(--primary-ink);padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:500;font-size:13.5px;margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:40px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:0}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>.btn,.row>.nf{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:12.5px}
+.tw{overflow-x:auto}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--info-bg);color:var(--primary)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.muted{color:var(--muted);font-size:13px}
+.hist{border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:6px 0}
+.hist div{margin:6px 0;font-size:13.5px}
+.login{max-width:400px;margin:40px auto}
+.pw{position:relative}.pw button{position:absolute;inset-inline-start:6px;top:5px;border:0;background:none;cursor:pointer;font-size:18px}
+.err{background:var(--bad-bg);color:var(--bad);padding:8px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.okm{background:var(--ok-bg);color:var(--ok);padding:8px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.sms{background:var(--info-bg);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.modal>div{background:var(--surface);border-radius:16px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.modal .row{margin-top:14px;justify-content:flex-end}
+canvas.sig{width:100%;height:130px;border:1px dashed var(--muted);border-radius:10px;background:#fff;touch-action:none}
+.lbl{background:#fff;color:#000;border:1px solid #000;padding:10px;text-align:center;border-radius:6px;display:inline-block;direction:ltr}
+.lbl svg{display:block;margin:0 auto}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.steps span{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}.steps span.on{background:var(--primary);color:var(--primary-ink)}.steps span.done{background:var(--ok-bg);color:var(--ok)}
+.bar{height:10px;border-radius:6px;background:var(--primary);min-width:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.chk input{width:auto;min-height:0;margin-top:5px}
+.toast{position:fixed;bottom:18px;inset-inline:16px;max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;text-align:center}
+@media (max-width:520px){th,td{padding:6px 4px;font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ===== تخزين ===== */
+const KEY='musaned_demo_v1';let mem=null;
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=JSON.parse(JSON.stringify(S))}}
+let S=null,ME=null,view='home',arg=null,modal=null,toastT=null,loginMode='login',otp=null,flash='';
+const ROLES={SYSTEM_ADMIN:'مدير النظام',SUPPORT_MANAGER:'مدير الدعم الفني',DIRECTORATE_STAFF:'موظف المديرية',SCHOOL_IT_COORDINATOR:'منسق تقنية المدرسة',TECHNICIAN:'فني الصيانة',WORKSHOP_SUPERVISOR:'مشرف الورشة',PROCUREMENT_OFFICER:'مسؤول المشتريات',STORE_KEEPER:'أمين المخزن',VENDOR_MANAGER:'مسؤول الموردين',EXECUTIVE:'قيادي (اطلاع)',VENDOR_USER:'مستخدم مورد'};
+const TS={SUBMITTED:['مُقدَّم',''],REFERRED:['محال للورشة',''],IN_WORKSHOP:['في الورشة','warn'],AWAITING_PARTS:['بانتظار قطع','warn'],WITH_VENDOR:['لدى المورد','warn'],READY_FOR_PICKUP:['جاهز للاستلام','ok'],CONDEMNED:['مُكهَّن (مخزن)','bad'],CLOSED:['مغلق','ok'],CANCELLED:['ملغي','bad']};
+const VIEWS={home:'الرئيسية',tickets:'الطلبات',new:'طلب جديد',workshop:'الورشة',parts:'المشتريات',vendors:'الموردون',stores:'المخازن والتكهين',mail:'المراسلات',reports:'التقارير',users:'المستخدمون',audit:'سجل التدقيق'};
+const ALL=['home','tickets','new','workshop','parts','vendors','stores','mail','reports','users','audit'];
+const ACCESS={SYSTEM_ADMIN:ALL,SUPPORT_MANAGER:['home','tickets','workshop','parts','vendors','stores','mail','reports','audit'],DIRECTORATE_STAFF:['home','tickets','new','mail'],SCHOOL_IT_COORDINATOR:['home','tickets','new','mail'],TECHNICIAN:['home','tickets','workshop','mail'],WORKSHOP_SUPERVISOR:['home','tickets','workshop','parts','mail','reports'],PROCUREMENT_OFFICER:['home','parts','mail','tickets'],STORE_KEEPER:['home','stores','mail','tickets'],VENDOR_MANAGER:['home','vendors','mail','tickets'],EXECUTIVE:['home','tickets','reports'],VENDOR_USER:['home','vendors']};
+const QA={school:['🏫','طلب خدمة (مدارس)','new'],dir:['🏢','طلب خدمة (مديرية)','new'],workshop:['🛠️','الورشة','workshop'],mail:['✉️','المراسلات','mail'],vendors:['🤝','الموردون','vendors'],tickets:['📋','الطلبات','tickets'],parts:['📦','المشتريات','parts'],stores:['🏚️','المخازن','stores'],reports:['📊','التقارير','reports'],users:['👥','المستخدمون','users']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toISOString();
+const fmt=d=>{try{return new Intl.DateTimeFormat('ar-OM-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d))}catch(e){return String(d).slice(0,16)}};
+const fmtD=d=>{try{return new Intl.DateTimeFormat('ar-OM-u-nu-latn',{dateStyle:'medium'}).format(new Date(d))}catch(e){return String(d).slice(0,10)}};
+async function hash(p,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of salt+p)h=((h<<5)+h+c.charCodeAt(0))|0;return 'x'+h}}
+/* ===== بيانات أولية (تجريبية فقط) ===== */
+async function seed(){
+  const U=[[1001,'مدير النظام (تجريبي)','SYSTEM_ADMIN'],[1002,'مدير الدعم الفني (تجريبي)','SUPPORT_MANAGER'],[1003,'موظف مديرية (تجريبي)','DIRECTORATE_STAFF',{dept:'D1'}],[1004,'منسق مدرسة (تجريبي)','SCHOOL_IT_COORDINATOR',{school:'S1'}],[1005,'فني صيانة (تجريبي)','TECHNICIAN'],[1006,'مشرف ورشة (تجريبي)','WORKSHOP_SUPERVISOR'],[1007,'مسؤول مشتريات (تجريبي)','PROCUREMENT_OFFICER'],[1008,'أمين مخزن (تجريبي)','STORE_KEEPER'],[1009,'مسؤول موردين (تجريبي)','VENDOR_MANAGER'],[1010,'قيادي (تجريبي)','EXECUTIVE'],[1011,'مستخدم مورد (تجريبي)','VENDOR_USER',{vendor:'V1'}]];
+  const users=[];for(const [n,name,role,sc] of U){const salt='s'+n;users.push({id:n,empNo:String(n),name,role,active:true,mobile:'9'+String(1000000+n*7),salt,pw:await hash('Pass@123',salt),...(sc||{})})}
+  return {v:1,users,schools:[{id:'S1',name:'مدرسة تجريبية 1'},{id:'S2',name:'مدرسة تجريبية 2'}],depts:[{id:'D1',name:'قسم تجريبي أ'},{id:'D2',name:'قسم تجريبي ب'}],
+  vendors:[{id:'V1',name:'مورد تجريبي 1',contractEnd:new Date(Date.now()+40*864e5).toISOString().slice(0,10),contact:'—'},{id:'V2',name:'وكيل تجريبي 2',contractEnd:new Date(Date.now()+400*864e5).toISOString().slice(0,10),contact:'—'}],
+  tickets:[],parts:[],dispatches:[],condemned:[],messages:[],notifs:[],audit:[],seq:{T:0,M:0,P:0,D:0,C:0}}}
+const U_=id=>S.users.find(u=>u.id===id);
+const nid=(k,p)=>{S.seq[k]++;return p+'-2026-'+String(S.seq[k]).padStart(4,'0')};
+function log(a,d){S.audit.unshift({t:now(),u:ME?ME.empNo:'—',a,d})}
+function notify(to,text,ref){const list=to.users||[];S.users.forEach(u=>{if(u.active&&((to.roles||[]).includes(u.role)||list.includes(u.id)))S.notifs.unshift({id:Date.now()+Math.random(),to:u.id,text,ref:ref||null,t:now(),read:false})})}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+/* ===== Code128 B ===== */
+const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function barcode(txt){const v=[104];let sum=104;[...txt].forEach((c,i)=>{const k=c.charCodeAt(0)-32;v.push(k);sum+=k*(i+1)});v.push(sum%103);v.push(106);let x=10,bars='';v.forEach(k=>{[...C128[k]].forEach((w,i)=>{w=+w*2;if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="60"/>`;x+=w})});return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+10} 60" width="${Math.min(300,x+10)}" height="60" fill="#000" role="img" aria-label="باركود ${esc(txt)}">${bars}</svg>`}
+/* ===== صلاحيات ونطاق ===== */
+const can=v=>ACCESS[ME.role].includes(v);
+const WS_ROLES=['WORKSHOP_SUPERVISOR','TECHNICIAN','SYSTEM_ADMIN','SUPPORT_MANAGER'];
+function visibleTickets(){const r=ME.role;let t=S.tickets;if(r==='SCHOOL_IT_COORDINATOR')t=t.filter(x=>x.schoolId===ME.school);else if(r==='DIRECTORATE_STAFF')t=t.filter(x=>x.ownerId===ME.id||x.deptId===ME.dept);else if(r==='PROCUREMENT_OFFICER')t=t.filter(x=>S.parts.some(p=>p.ticketId===x.id));else if(r==='STORE_KEEPER')t=t.filter(x=>S.condemned.some(c=>c.ticketId===x.id));else if(r==='VENDOR_MANAGER')t=t.filter(x=>S.dispatches.some(d=>d.ticketId===x.id));return t}
+function setStatus(t,to,note){log('ticket.status',t.id+': '+t.status+' → '+to);t.history.push({t:now(),by:ME.name,from:t.status,to,note:note||''});t.status=to;t.updated=now()}
+/* ===== عرض ===== */
+function render(){
+  const a=document.getElementById('app');
+  if(!ME){a.innerHTML=loginView();bind();return}
+  const unread=S.notifs.filter(n=>n.to===ME.id&&!n.read).length;
+  a.innerHTML=`<div class="wrap"><div class="demo">نموذج تجريبي يعمل في المتصفح: البيانات محفوظة في هذا المتصفح فقط، ولا خادم ولا قاعدة PostgreSQL ولا رسائل SMS حقيقية</div>
+  <div class="top"><div class="avatar" aria-hidden="true">${esc(ME.name[0])}<i></i></div><div><b>مرحباً، ${esc(ME.name)}</b><div class="muted">${ROLES[ME.role]}</div></div><div class="sp"></div>
+  <button class="ib" data-act="theme" title="المظهر" aria-label="تبديل المظهر">◐</button>
+  <button class="ib" data-act="nav" data-v="notifs" aria-label="الإشعارات">🔔${unread?`<span class="badge">${unread}</span>`:''}</button>
+  <button class="ib" data-act="logout" aria-label="تسجيل الخروج">⏻</button></div>
+  <div class="nav">${ACCESS[ME.role].map(v=>`<button data-act="nav" data-v="${v}" class="${view===v?'on':''}">${VIEWS[v]}</button>`).join('')}</div>
+  ${flash?`<div class="okm">${esc(flash)}</div>`:''}
+  <main>${page()}</main></div>${modal?`<div class="modal"><div role="dialog">${modal}</div></div>`:''}`;
+  flash='';bind();after();
+}
+function page(){const f={home,tickets:ticketsV,new:newV,ticket:ticketV,workshop:workshopV,parts:partsV,vendors:vendorsV,stores:storesV,mail:mailV,reports:reportsV,users:usersV,audit:auditV,notifs:notifsV}[view];return f?f():''}
+function tag(s){const [l,c]=TS[s]||[s,''];return `<span class="tag ${c}">${l}</span>`}
+function loginView(){
+  let f;
+  if(loginMode==='login')f=`<form data-form="login"><label>الرقم الوظيفي</label><input name="emp" inputmode="numeric" autocomplete="username" required><label>كلمة المرور</label><div class="pw"><input name="pw" type="password" autocomplete="current-password" required><button type="button" data-act="eye" aria-label="إظهار كلمة المرور">👁</button></div>${flash?`<div class="err">${esc(flash)}</div>`:''}<p><button class="btn" style="width:100%">دخول</button></p><p style="text-align:center"><a href="#" data-act="forgot">نسيت كلمة المرور؟</a></p></form>
+  <div class="card" style="background:var(--surface2)"><b>حسابات تجريبية</b><div class="muted">كلمة المرور لجميعها: Pass@123</div><div class="tw"><table>${S0.users.map(u=>`<tr><td>${u.empNo}</td><td>${ROLES[u.role]}</td></tr>`).join('')}</table></div></div>`;
+  else if(loginMode==='forgot')f=`<form data-form="otp1"><h2>استعادة كلمة المرور</h2><p class="muted">أدخل الرقم الوظيفي، وسيُرسل رمز التحقق إلى الجوال المسجّل في دليل الموظفين.</p><label>الرقم الوظيفي</label><input name="emp" inputmode="numeric" required>${flash?`<div class="err">${esc(flash)}</div>`:''}<p class="row"><button class="btn">إرسال الرمز</button><button type="button" class="btn ghost" data-act="back">رجوع</button></p></form>`;
+  else f=`<form data-form="otp2"><h2>رمز التحقق</h2>${otp?`<div class="sms">محاكاة رسالة SMS إلى ${esc(otp.mask)}:<br>رمز التحقق: <b>${otp.code}</b> (صالح 5 دقائق)</div>`:''}<label>الرمز</label><input name="code" inputmode="numeric" maxlength="6" required><label>كلمة المرور الجديدة</label><input name="np" type="password" minlength="8" required><div class="muted">8 أحرف على الأقل</div>${flash?`<div class="err">${esc(flash)}</div>`:''}<p class="row"><button class="btn ok">تحديث كلمة المرور</button><button type="button" class="btn ghost" data-act="back">إلغاء</button></p></form>`;
+  return `<div class="wrap"><div class="demo">نموذج تجريبي يعمل في المتصفح، البيانات محفوظة في هذا المتصفح فقط</div><div class="login card"><div class="brand" style="text-align:center;font-size:28px">مساند MUSANED<small>نظام الدعم الفني وإدارة دورة حياة الأجهزة</small></div>${f}</div></div>`}
+let S0={users:[]};
+function home(){
+  const ts=visibleTickets();const c=s=>ts.filter(t=>s.includes(t.status)).length;
+  const q={SYSTEM_ADMIN:['school','dir','workshop','mail','vendors','stores','parts','users'],SUPPORT_MANAGER:['tickets','workshop','parts','mail'],DIRECTORATE_STAFF:['dir','tickets','mail'],SCHOOL_IT_COORDINATOR:['school','tickets','mail'],TECHNICIAN:['workshop','tickets','mail'],WORKSHOP_SUPERVISOR:['workshop','parts','mail','reports'],PROCUREMENT_OFFICER:['parts','mail','tickets'],STORE_KEEPER:['stores','mail'],VENDOR_MANAGER:['vendors','mail'],EXECUTIVE:['reports','tickets'],VENDOR_USER:['vendors']}[ME.role];
+  const map={school:'new',dir:'new'};
+  return `<div class="grid g4">${q.map(k=>{const [i,l,v]=QA[k];return `<button class="qa" data-act="nav" data-v="${v}" data-kind="${k==='dir'?'DIRECTORATE':k==='school'?'SCHOOL':''}"><span class="ic">${i}</span>${l}</button>`}).join('')}</div>
+  <h1 style="margin-top:18px">ملخص</h1><div class="grid g4"><div class="kpi"><b>${ts.length}</b><span>إجمالي الطلبات المتاحة لك</span></div><div class="kpi"><b>${c(['SUBMITTED','REFERRED'])}</b><span>بانتظار الإحالة/الاستلام</span></div><div class="kpi"><b>${c(['IN_WORKSHOP','AWAITING_PARTS','WITH_VENDOR'])}</b><span>قيد المعالجة</span></div><div class="kpi"><b>${c(['READY_FOR_PICKUP'])}</b><span>جاهزة للتسليم</span></div></div>
+  ${ts.length?'':'<div class="card muted" style="margin-top:14px">لا توجد طلبات بعد. ابدأ بتسجيل الدخول بحساب منسق مدرسة وأنشئ طلباً، ثم تابع دورته بحسابات الأدوار الأخرى.</div>'}`}
+function ticketsV(){
+  const ts=visibleTickets().slice().sort((a,b)=>b.created.localeCompare(a.created));
+  return `<h1>الطلبات</h1><div class="card"><div class="tw"><table><tr><th>الرقم</th><th>الجهاز</th><th>الجهة</th><th>الحالة</th><th>التاريخ</th></tr>${ts.map(t=>`<tr><td><a href="#" data-act="open" data-id="${t.id}">${t.id}</a></td><td>${esc(t.deviceType)} ${esc(t.brand)} ${esc(t.model)}</td><td>${esc(origin(t))}</td><td>${tag(t.status)}</td><td>${fmtD(t.created)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">لا توجد طلبات</td></tr>'}</table></div></div>`}
+const origin=t=>t.kind==='SCHOOL'?(S.schools.find(s=>s.id===t.schoolId)||{}).name:(S.depts.find(s=>s.id===t.deptId)||{}).name;
+function newV(){
+  const dir=ME.role==='DIRECTORATE_STAFF'||(arg&&arg.kind==='DIRECTORATE');
+  const sch=ME.role==='SCHOOL_IT_COORDINATOR'||(!dir);
+  const kind=dir?'DIRECTORATE':'SCHOOL';
+  const opts=kind==='SCHOOL'?(ME.school?S.schools.filter(s=>s.id===ME.school):S.schools):(ME.dept?S.depts.filter(s=>s.id===ME.dept):S.depts);
+  if(!['SYSTEM_ADMIN','DIRECTORATE_STAFF','SCHOOL_IT_COORDINATOR'].includes(ME.role))return '<div class="card">غير مصرّح</div>';
+  return `<h1>${kind==='SCHOOL'?'طلب خدمة من مدرسة':'طلب خدمة من المديرية'}</h1><form class="card" data-form="newticket"><input type="hidden" name="kind" value="${kind}">
+  <label>${kind==='SCHOOL'?'المدرسة':'الإدارة/القسم'}</label><select name="org">${opts.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select>
+  <div class="row"><div><label>نوع الجهاز</label><select name="deviceType"><option>حاسوب محمول</option><option>حاسوب مكتبي</option><option>طابعة</option><option>جهاز عرض</option><option>شاشة تفاعلية</option><option>جهاز لوحي</option><option>أخرى</option></select></div><div><label>الشركة المصنعة</label><input name="brand" required></div><div><label>الموديل</label><input name="model" required></div></div>
+  <div class="row"><div><label>الرقم التسلسلي</label><input name="serial" required></div><div><label>رقم الأصل (إن وُجد)</label><input name="assetTag"></div></div>
+  <label>وصف العطل</label><textarea name="problem" required></textarea><label>ملاحظات</label><textarea name="notes"></textarea>
+  <p><button class="btn">إرسال الطلب</button></p></form>`}
+function stepper(t){const order=['SUBMITTED','REFERRED','IN_WORKSHOP','AWAITING_PARTS','WITH_VENDOR','READY_FOR_PICKUP','CLOSED'];const i=order.indexOf(t.status);return `<div class="steps">${['مُقدَّم','محال','في الورشة','قطع','مورد','جاهز','مغلق'].map((l,k)=>`<span class="${k<i?'done':k===i?'on':''}">${l}</span>`).join('')}${t.status==='CONDEMNED'?'<span class="on">تكهين</span>':''}</div>`}
+function ticketV(){
+  const t=S.tickets.find(x=>x.id===arg);if(!t)return '<div class="card">غير موجود</div>';
+  const p=S.parts.find(x=>x.ticketId===t.id),d=S.dispatches.find(x=>x.ticketId===t.id),c=S.condemned.find(x=>x.ticketId===t.id);
+  const ws=WS_ROLES.includes(ME.role);let act='';
+  if(t.status==='SUBMITTED'&&['SUPPORT_MANAGER','SYSTEM_ADMIN'].includes(ME.role))act=`<button class="btn" data-act="refer" data-id="${t.id}">إحالة إلى الورشة</button>`;
+  if(['SUBMITTED','REFERRED'].includes(t.status)&&(ME.id===t.ownerId||ME.role==='SYSTEM_ADMIN'))act+=` <button class="btn bad" data-act="cancel" data-id="${t.id}">إلغاء الطلب</button>`;
+  if(t.status==='REFERRED'&&ws)act=`<form data-form="checkin" data-id="${t.id}" class="card"><h3>استلام الجهاز (Check-in)</h3><div class="row"><div><label>المُسلِّم</label><input name="by" required></div><div><label>حالة الجهاز عند الاستلام</label><input name="cond" required placeholder="مثال: خدوش بالغلاف"></div></div><p><button class="btn ok">استلام وطباعة الملصق</button></p></form>`;
+  if(t.status==='IN_WORKSHOP'&&ws)act=diagForm(t);
+  if(t.status==='AWAITING_PARTS'&&ws&&p&&p.status==='RECEIVED')act=`<button class="btn" data-act="resume" data-id="${t.id}">القطع وصلت: استئناف الإصلاح</button>`;
+  if(t.status==='WITH_VENDOR'&&['VENDOR_MANAGER','SYSTEM_ADMIN'].includes(ME.role))act=`<button class="btn" data-act="vendorback" data-id="${t.id}">استلام الجهاز من المورد (يعود للورشة)</button>`;
+  if(t.status==='READY_FOR_PICKUP'&&ws)act=`<form data-form="checkout" data-id="${t.id}" class="card"><h3>تسليم الجهاز (Check-out)</h3><label>اسم المستلم</label><input name="rcv" required><label>التوقيع</label><canvas class="sig" id="sig"></canvas><p class="row"><button type="button" class="btn ghost sm" data-act="sigclr">مسح</button><button class="btn ok">تأكيد التسليم وإغلاق الطلب</button></p></form>`;
+  if(t.status==='CONDEMNED'&&['STORE_KEEPER','SYSTEM_ADMIN'].includes(ME.role))act=`<button class="btn" data-act="goStores">الانتقال إلى المخازن</button>`;
+  return `<p><a href="#" data-act="nav" data-v="tickets">← الطلبات</a></p><div class="card"><div class="row"><h1 style="margin:0;flex:1">${t.id}</h1>${tag(t.status)}</div>${stepper(t)}
+  <div class="grid g2"><div><b>الجهاز:</b> ${esc(t.deviceType)} ${esc(t.brand)} ${esc(t.model)}<br><b>التسلسلي:</b> ${esc(t.serial)} ${t.assetTag?`<br><b>رقم الأصل:</b> ${esc(t.assetTag)}`:''}<br><b>الجهة:</b> ${esc(origin(t))}<br><b>مقدّم الطلب:</b> ${esc((U_(t.ownerId)||{}).name)}</div><div><b>العطل:</b> ${esc(t.problem)}${t.notes?`<br><b>ملاحظات:</b> ${esc(t.notes)}`:''}<br><b>التاريخ:</b> ${fmt(t.created)}</div></div></div>
+  ${t.checkin?`<div class="card"><h2>الاستلام في الورشة</h2><div class="lbl">${barcode(t.id)}<div style="font-family:monospace">${t.id}</div></div><p>المُسلِّم: ${esc(t.checkin.by)} · المستلم: ${esc(t.checkin.rcv)} · ${fmt(t.checkin.date)}<br>الحالة: ${esc(t.checkin.cond)}</p></div>`:''}
+  ${t.diag?`<div class="card"><h2>التشخيص</h2><p><span class="tag">${{A:'تم الإصلاح',B:'يحتاج قطع غيار',C:'إرسال إلى المورد/الوكيل',D:'تكهين'}[t.diag.branch]}</span> ${esc(t.diag.text)}<br><span class="muted">${esc(t.diag.by)} · ${fmt(t.diag.date)}</span></p>${t.diag.criteria?`<p class="muted">معايير التكهين: ${t.diag.criteria.map(esc).join('، ')}</p>`:''}</div>`:''}
+  ${p?`<div class="card"><h2>طلب قطع الغيار ${p.id}</h2><p>${esc(p.items)} · الحالة: <span class="tag warn">${{REQUESTED:'مطلوب',ORDERED:'تم الطلب',RECEIVED:'تم الاستلام'}[p.status]}</span></p></div>`:''}
+  ${d?`<div class="card"><h2>الإرسال إلى المورد ${d.id}</h2><p>${esc((S.vendors.find(v=>v.id===d.vendorId)||{}).name)} · ${d.status==='SENT'?'مُرسَل':'عاد'} ${d.warranty?'· ضمن الضمان':''}</p></div>`:''}
+  ${c?`<div class="card"><h2>التكهين ${c.id}</h2><p>الحالة: ${{STORED:'في مخزن التكهين',RECYCLE:'قرار: إعادة تدوير',AUCTION:'قرار: مزاد'}[c.status]}</p></div>`:''}
+  ${t.checkout?`<div class="card"><h2>التسليم</h2><p>المستلم: ${esc(t.checkout.rcv)} · ${fmt(t.checkout.date)}</p>${t.checkout.sig?`<img alt="التوقيع" src="${t.checkout.sig}" style="max-width:240px;background:#fff;border:1px solid var(--line);border-radius:8px">`:''}</div>`:''}
+  ${act?`<div class="card">${act}</div>`:''}
+  <div class="card"><h2>السجل</h2><div class="hist">${t.history.slice().reverse().map(h=>`<div><b>${tag(h.to)}</b> ${esc(h.by)} · <span class="muted">${fmt(h.t)}</span>${h.note?`<br>${esc(h.note)}`:''}</div>`).join('')}</div></div>`}
+function diagForm(t){return `<form data-form="diag" data-id="${t.id}"><h3>التشخيص وتحديد المسار</h3><label>نتيجة التشخيص</label><textarea name="text" required></textarea>
+  <label>المسار</label><select name="branch" id="branch"><option value="A">أ. تم الإصلاح: جاهز للتسليم</option><option value="B">ب. يحتاج قطع غيار: طلب شراء</option><option value="C">ج. إرسال إلى المورد/الوكيل</option><option value="D">د. تكهين</option></select>
+  <div id="bB" hidden><label>القطع المطلوبة</label><textarea name="items"></textarea></div>
+  <div id="bC" hidden><label>المورد</label><select name="vendor">${S.vendors.map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('')}</select><div class="chk"><input type="checkbox" name="warranty" id="w"><label for="w" style="margin:0">الجهاز ضمن الضمان</label></div></div>
+  <div id="bD" hidden><div class="muted">يشترط تحقق المعايير الثلاثة:</div>${['الإصلاح غير مجدٍ اقتصادياً','لا تتوفر قطع غيار','انتهى العمر الافتراضي للجهاز'].map((x,i)=>`<div class="chk"><input type="checkbox" name="cr${i}" id="cr${i}" value="${x}"><label for="cr${i}" style="margin:0">${x}</label></div>`).join('')}</div>
+  <p><button class="btn">اعتماد التشخيص</button></p></form>`}
+function workshopV(){
+  if(!can('workshop'))return '';const q=s=>S.tickets.filter(t=>s.includes(t.status));
+  const tb=(l,a)=>`<div class="card"><h2>${l} (${a.length})</h2><div class="tw"><table>${a.map(t=>`<tr><td><a href="#" data-act="open" data-id="${t.id}">${t.id}</a></td><td>${esc(t.deviceType)} ${esc(t.model)}</td><td>${tag(t.status)}</td></tr>`).join('')||'<tr><td class="muted">لا شيء</td></tr>'}</table></div></div>`;
+  return `<h1>الورشة</h1>${tb('بانتظار الاستلام',q(['REFERRED']))}${tb('قيد الفحص',q(['IN_WORKSHOP']))}${tb('بانتظار قطع / لدى مورد',q(['AWAITING_PARTS','WITH_VENDOR']))}${tb('جاهزة للتسليم',q(['READY_FOR_PICKUP']))}`}
+function partsV(){
+  const edit=['PROCUREMENT_OFFICER','SYSTEM_ADMIN'].includes(ME.role);
+  return `<h1>المشتريات: طلبات قطع الغيار</h1><div class="card"><div class="tw"><table><tr><th>الطلب</th><th>الطلب الأصلي</th><th>القطع</th><th>الحالة</th><th></th></tr>${S.parts.map(p=>`<tr><td>${p.id}</td><td><a href="#" data-act="open" data-id="${p.ticketId}">${p.ticketId}</a></td><td>${esc(p.items)}</td><td>${{REQUESTED:'مطلوب',ORDERED:'تم الطلب',RECEIVED:'تم الاستلام'}[p.status]}</td><td>${edit&&p.status==='REQUESTED'?`<button class="btn sm" data-act="pstat" data-id="${p.id}" data-s="ORDERED">تم الطلب من المورد</button>`:''}${edit&&p.status==='ORDERED'?`<button class="btn ok sm" data-act="pstat" data-id="${p.id}" data-s="RECEIVED">تم الاستلام</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">لا توجد طلبات</td></tr>'}</table></div></div>`}
+function vendorsV(){
+  const vm=['VENDOR_MANAGER','SYSTEM_ADMIN'].includes(ME.role);const vs=ME.role==='VENDOR_USER'?S.vendors.filter(v=>v.id===ME.vendor):S.vendors;
+  const ds=ME.role==='VENDOR_USER'?S.dispatches.filter(d=>d.vendorId===ME.vendor):S.dispatches;
+  const soon=v=>{const d=(new Date(v.contractEnd)-Date.now())/864e5;return d<0?'<span class="tag bad">منتهٍ</span>':d<60?`<span class="tag warn">ينتهي خلال ${Math.ceil(d)} يوماً</span>`:'<span class="tag ok">ساري</span>'};
+  return `<h1>الموردون والوكلاء</h1><div class="card"><div class="tw"><table><tr><th>المورد</th><th>نهاية العقد</th><th>الحالة</th></tr>${vs.map(v=>`<tr><td>${esc(v.name)}</td><td>${v.contractEnd}</td><td>${soon(v)}</td></tr>`).join('')}</table></div>
+  ${vm?`<form data-form="addvendor" class="row" style="margin-top:12px"><input name="name" placeholder="اسم المورد" required><input name="end" type="date" required><button class="btn">إضافة</button></form>`:''}</div>
+  <div class="card"><h2>سجل الأجهزة المرسلة</h2><div class="tw"><table><tr><th>الإرسال</th><th>الطلب</th><th>المورد</th><th>الحالة</th></tr>${ds.map(d=>`<tr><td>${d.id}</td><td>${ME.role==='VENDOR_USER'?d.ticketId:`<a href="#" data-act="open" data-id="${d.ticketId}">${d.ticketId}</a>`}</td><td>${esc((S.vendors.find(v=>v.id===d.vendorId)||{}).name)}</td><td>${d.status==='SENT'?'مُرسَل':'عاد'}${d.warranty?' · ضمان':''}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">لا يوجد</td></tr>'}</table></div></div>`}
+function storesV(){
+  const ed=['STORE_KEEPER','SYSTEM_ADMIN'].includes(ME.role);
+  return `<h1>مخازن التكهين</h1><div class="card"><div class="tw"><table><tr><th>التكهين</th><th>الطلب</th><th>الجهاز</th><th>الحالة</th><th></th></tr>${S.condemned.map(c=>{const t=S.tickets.find(x=>x.id===c.ticketId);return `<tr><td>${c.id}</td><td><a href="#" data-act="open" data-id="${c.ticketId}">${c.ticketId}</a></td><td>${esc(t.deviceType)} ${esc(t.model)}<br><span class="muted">${esc(t.serial)}</span></td><td>${{STORED:'في المخزن',RECYCLE:'إعادة تدوير',AUCTION:'مزاد'}[c.status]}</td><td>${ed&&c.status==='STORED'?`<button class="btn sm" data-act="dispose" data-id="${c.id}" data-d="RECYCLE">إعادة تدوير</button> <button class="btn ghost sm" data-act="dispose" data-id="${c.id}" data-d="AUCTION">مزاد</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">المخزن فارغ</td></tr>'}</table></div><p class="muted">قرار الشطب والإسقاط الرسمي: الجهة المخوَّلة بالاعتماد لم تُحدَّد بعد (نقطة مفتوحة في وثيقة التأسيس).</p></div>`}
+function mailV(){
+  const mine=S.messages.filter(m=>m.from===ME.id||(m.toUsers||[]).includes(ME.id)||(m.toRoles||[]).includes(ME.role));
+  return `<h1>المراسلات</h1><div class="row"><button class="btn" data-act="compose">رسالة جديدة</button></div><div class="card" style="margin-top:12px"><div class="tw"><table><tr><th>المرجع</th><th>الموضوع</th><th>من</th><th>التاريخ</th></tr>${mine.map(m=>`<tr><td>${m.ref}</td><td><a href="#" data-act="readmsg" data-id="${m.ref}">${esc(m.subject)}</a>${m.ticketId?` <span class="tag">${m.ticketId}</span>`:''}</td><td>${esc(m.fromName)}</td><td>${fmt(m.date)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">لا توجد رسائل</td></tr>'}</table></div></div>`}
+function notifsV(){const mine=S.notifs.filter(n=>n.to===ME.id);S.notifs.forEach(n=>{if(n.to===ME.id)n.read=true});save();return `<h1>الإشعارات</h1><div class="card">${mine.map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)">${n.ref?`<a href="#" data-act="open" data-id="${n.ref}">${esc(n.text)}</a>`:esc(n.text)}<div class="muted">${fmt(n.t)}</div></div>`).join('')||'<span class="muted">لا توجد إشعارات</span>'}</div>`}
+function reportsV(){
+  const ts=S.tickets;const by={};ts.forEach(t=>by[t.status]=(by[t.status]||0)+1);const mx=Math.max(1,...Object.values(by));
+  const closed=ts.filter(t=>t.status==='CLOSED');const avg=closed.length?(closed.reduce((a,t)=>a+(new Date(t.updated)-new Date(t.created)),0)/closed.length/864e5).toFixed(1):'—';
+  const br={A:0,B:0,C:0,D:0};ts.forEach(t=>{if(t.diag)br[t.diag.branch]++});
+  return `<h1>التقارير</h1><div class="grid g4"><div class="kpi"><b>${ts.length}</b><span>إجمالي الطلبات</span></div><div class="kpi"><b>${closed.length}</b><span>مغلقة</span></div><div class="kpi"><b>${avg}</b><span>متوسط أيام الإغلاق</span></div><div class="kpi"><b>${S.condemned.length}</b><span>مكهَّنة</span></div></div>
+  <div class="card" style="margin-top:14px"><h2>الطلبات حسب الحالة</h2>${Object.entries(by).map(([s,n])=>`<div class="row" style="margin:6px 0"><span style="flex:0 0 120px">${TS[s][0]}</span><div style="flex:1 1 auto"><div class="bar" style="width:${n/mx*100}%"></div></div><b style="flex:0 0 30px">${n}</b></div>`).join('')||'<span class="muted">لا بيانات</span>'}</div>
+  <div class="card"><h2>مسارات التشخيص</h2>أ (إصلاح): ${br.A} · ب (قطع): ${br.B} · ج (مورد): ${br.C} · د (تكهين): ${br.D}</div>
+  <button class="btn" data-act="csv">تصدير الطلبات (CSV)</button>`}
+function usersV(){
+  return `<h1>المستخدمون</h1><div class="card"><p class="muted">في النظام الفعلي تأتي بيانات الموظفين من دليل الموظفين. هنا تُدار محلياً للتجربة فقط.</p><div class="tw"><table><tr><th>الرقم الوظيفي</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th></th></tr>${S.users.map(u=>`<tr><td>${u.empNo}</td><td>${esc(u.name)}</td><td>${ROLES[u.role]}</td><td>${u.active?'<span class="tag ok">فعّال</span>':'<span class="tag bad">معطّل</span>'}</td><td>${u.id!==ME.id?`<button class="btn ghost sm" data-act="toggleu" data-id="${u.id}">${u.active?'تعطيل':'تفعيل'}</button>`:''}</td></tr>`).join('')}</table></div></div>
+  <form class="card" data-form="adduser"><h2>إضافة مستخدم</h2><div class="row"><input name="emp" placeholder="الرقم الوظيفي" required><input name="name" placeholder="الاسم" required><select name="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input name="mobile" placeholder="الجوال (للاستعادة)" required><input name="pw" type="password" placeholder="كلمة مرور مؤقتة (8 أحرف+)" minlength="8" required><button class="btn">إضافة</button></div></form>`}
+function auditV(){return `<h1>سجل التدقيق</h1><div class="card"><div class="tw"><table><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr>${S.audit.slice(0,100).map(a=>`<tr><td>${fmt(a.t)}</td><td>${a.u}</td><td>${esc(a.a)}</td><td>${esc(a.d)}</td></tr>`).join('')}</table></div></div>`}
+/* ===== أحداث ===== */
+function bind(){}
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;if(el.tagName==='A')e.preventDefault();
+  const go=(v,x)=>{view=v;arg=x||null;modal=null;render();window.scrollTo(0,0)};
+  if(a==='nav'){go(el.dataset.v,el.dataset.kind?{kind:el.dataset.kind}:null)}
+  else if(a==='open')go('ticket',id);
+  else if(a==='theme'){const r=document.documentElement;const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
+  else if(a==='eye'){const i=el.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'}
+  else if(a==='forgot'){loginMode='forgot';flash='';render()}
+  else if(a==='back'){loginMode='login';otp=null;flash='';render()}
+  else if(a==='logout'){modal=`<h2>تسجيل الخروج</h2><p>هل تريد تسجيل الخروج من النظام؟</p><div class="row"><button class="btn ghost" data-act="mclose">إلغاء</button><button class="btn bad" data-act="logout2">تسجيل الخروج</button></div>`;render()}
+  else if(a==='logout2'){ME=null;modal=null;view='home';loginMode='login';render()}
+  else if(a==='mclose'){modal=null;render()}
+  else if(a==='refer'){const t=tk(id);setStatus(t,'REFERRED','إحالة إلى الورشة');notify({roles:['WORKSHOP_SUPERVISOR','TECHNICIAN']},'طلب جديد محال للورشة: '+t.id,t.id);save();flash='تمت الإحالة';render()}
+  else if(a==='cancel'){const t=tk(id);setStatus(t,'CANCELLED','إلغاء من مقدّم الطلب');save();render()}
+  else if(a==='resume'){const t=tk(id);setStatus(t,'IN_WORKSHOP','استئناف الإصلاح بعد وصول القطع');save();render()}
+  else if(a==='vendorback'){const t=tk(id);const d=S.dispatches.find(x=>x.ticketId===id);d.status='RETURNED';setStatus(t,'IN_WORKSHOP','عاد من المورد، إعادة فحص');notify({roles:['WORKSHOP_SUPERVISOR','TECHNICIAN']},'عاد الجهاز من المورد: '+t.id,t.id);save();render()}
+  else if(a==='goStores')go('stores');
+  else if(a==='pstat'){const p=S.parts.find(x=>x.id===id);p.status=el.dataset.s;log('parts.status',p.id+' → '+p.status);if(p.status==='RECEIVED')notify({roles:['WORKSHOP_SUPERVISOR','TECHNICIAN']},'وصلت قطع الغيار للطلب '+p.ticketId,p.ticketId);save();render()}
+  else if(a==='dispose'){const c=S.condemned.find(x=>x.id===id);c.status=el.dataset.d;log('condemned.decision',c.id+' → '+c.status);save();flash='سُجّل القرار';render()}
+  else if(a==='toggleu'){const u=U_(+id);u.active=!u.active;log('user.toggle',u.empNo+' → '+u.active);save();render()}
+  else if(a==='sigclr'){const c=document.getElementById('sig');c.getContext('2d').clearRect(0,0,c.width,c.height);c._d=false}
+  else if(a==='compose'){const opts=Object.entries(ROLES).filter(([k])=>k!=='VENDOR_USER').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');modal=`<form data-form="compose"><h2>رسالة جديدة</h2><label>إلى (دور)</label><select name="to">${opts}</select><label>الموضوع</label><input name="subject" required><label>النص</label><textarea name="body" required></textarea><div class="row"><button type="button" class="btn ghost" data-act="mclose">إلغاء</button><button class="btn">إرسال</button></div></form>`;render()}
+  else if(a==='readmsg'){const m=S.messages.find(x=>x.ref===id);modal=`<h2>${esc(m.subject)}</h2><p class="muted">${m.ref} · ${esc(m.fromName)} · ${fmt(m.date)}</p><p style="white-space:pre-wrap">${esc(m.body)}</p><div class="row"><button class="btn" data-act="mclose">إغلاق</button></div>`;render()}
+  else if(a==='csv'){const rows=[['id','kind','origin','device','serial','status','created']].concat(S.tickets.map(t=>[t.id,t.kind,origin(t),t.deviceType+' '+t.brand+' '+t.model,t.serial,t.status,t.created]));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');modal=`<h2>تصدير CSV</h2><p class="muted">حدّد النص وانسخه إلى ملف.</p><textarea id="csvt" readonly style="direction:ltr;min-height:180px">${esc(csv)}</textarea><div class="row"><button class="btn ghost" data-act="mclose">إغلاق</button></div>`;render()}
+});
+const tk=id=>S.tickets.find(t=>t.id===id);
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form,d=Object.fromEntries(new FormData(f));
+  if(k==='login'){const u=S.users.find(x=>x.empNo===d.emp.trim());if(!u||!u.active||u.pw!==await hash(d.pw,u.salt)){flash='الرقم الوظيفي أو كلمة المرور غير صحيحة';log('login.fail',d.emp);save();render();return}ME=u;log('login.ok',u.empNo);flash='';view='home';save();render()}
+  else if(k==='otp1'){const u=S.users.find(x=>x.empNo===d.emp.trim()&&x.active);if(!u){flash='الرقم الوظيفي غير موجود أو معطّل';render();return}otp={uid:u.id,code:String(Math.floor(100000+Math.random()*900000)),exp:Date.now()+300000,mask:'*****'+u.mobile.slice(-3)};loginMode='otp';flash='';render()}
+  else if(k==='otp2'){if(!otp||Date.now()>otp.exp){flash='انتهت صلاحية الرمز، أعد الطلب';render();return}if(d.code.trim()!==otp.code){flash='الرمز غير صحيح';render();return}const u=U_(otp.uid);u.pw=await hash(d.np,u.salt);ME=null;log('password.reset',u.empNo);otp=null;loginMode='login';flash='تم تحديث كلمة المرور، سجّل الدخول بها';save();render()}
+  else if(k==='newticket'){const t={id:nid('T','T'),kind:d.kind,ownerId:ME.id,schoolId:d.kind==='SCHOOL'?d.org:null,deptId:d.kind==='DIRECTORATE'?d.org:null,deviceType:d.deviceType,brand:d.brand,model:d.model,serial:d.serial,assetTag:d.assetTag,problem:d.problem,notes:d.notes,status:'SUBMITTED',created:now(),updated:now(),history:[{t:now(),by:ME.name,from:null,to:'SUBMITTED',note:'تقديم الطلب'}]};S.tickets.push(t);log('ticket.create',t.id);notify({roles:['SUPPORT_MANAGER']},'طلب جديد بانتظار الإحالة: '+t.id,t.id);save();flash='تم إنشاء الطلب '+t.id;view='ticket';arg=t.id;render()}
+  else if(k==='checkin'){const t=tk(f.dataset.id);t.checkin={by:d.by,rcv:ME.name,cond:d.cond,date:now()};setStatus(t,'IN_WORKSHOP','استلام الجهاز، باركود '+t.id);save();flash='تم الاستلام، الملصق ظاهر أدناه';render()}
+  else if(k==='diag'){const t=tk(f.dataset.id);const br=d.branch;
+    if(br==='D'){const cr=[0,1,2].map(i=>d['cr'+i]).filter(Boolean);if(cr.length<3){toast('يجب تحقق معايير التكهين الثلاثة');return}t.diag={branch:'D',text:d.text,by:ME.name,date:now(),criteria:cr};const c={id:nid('C','C'),ticketId:t.id,status:'STORED',date:now()};S.condemned.push(c);setStatus(t,'CONDEMNED','تكهين: نُقل إلى مخزن التكهين');notify({roles:['STORE_KEEPER']},'جهاز جديد للتكهين: '+t.id,t.id)}
+    else if(br==='B'){if(!d.items.trim()){toast('اكتب القطع المطلوبة');return}t.diag={branch:'B',text:d.text,by:ME.name,date:now()};const p={id:nid('P','P'),ticketId:t.id,items:d.items,status:'REQUESTED',date:now()};S.parts.push(p);const m=msg({toRoles:['PROCUREMENT_OFFICER'],subject:'طلب قطع غيار للطلب '+t.id,body:`الجهاز: ${t.deviceType} ${t.brand} ${t.model} (${t.serial})\nالقطع المطلوبة: ${d.items}\nالتشخيص: ${d.text}`,ticketId:t.id});setStatus(t,'AWAITING_PARTS','طلب قطع '+p.id+' ورسالة '+m.ref);notify({roles:['PROCUREMENT_OFFICER']},'طلب قطع غيار جديد '+p.id,t.id)}
+    else if(br==='C'){t.diag={branch:'C',text:d.text,by:ME.name,date:now()};const dp={id:nid('D','D'),ticketId:t.id,vendorId:d.vendor,status:'SENT',warranty:!!d.warranty,date:now()};S.dispatches.push(dp);setStatus(t,'WITH_VENDOR','إرسال إلى '+(S.vendors.find(v=>v.id===d.vendor)||{}).name);notify({roles:['VENDOR_MANAGER']},'جهاز مُرسَل إلى مورد: '+t.id,t.id);S.users.filter(u=>u.vendor===d.vendor).forEach(u=>notify({users:[u.id]},'جهاز جديد مُرسَل إليكم: '+t.id,null))}
+    else{t.diag={branch:'A',text:d.text,by:ME.name,date:now()};setStatus(t,'READY_FOR_PICKUP','تم الإصلاح')}
+    save();flash='اعتُمد التشخيص';render()}
+  else if(k==='checkout'){const c=document.getElementById('sig');if(!c._d){toast('التوقيع مطلوب');return}const t=tk(f.dataset.id);t.checkout={rcv:d.rcv,date:now(),sig:c.toDataURL('image/png')};setStatus(t,'CLOSED','تسليم الجهاز إلى '+d.rcv);notify({users:[t.ownerId]},'تم تسليم جهازك وإغلاق الطلب '+t.id,t.id);save();flash='تم التسليم وإغلاق الطلب';render()}
+  else if(k==='addvendor'){S.vendors.push({id:'V'+(S.vendors.length+1),name:d.name,contractEnd:d.end,contact:'—'});log('vendor.add',d.name);save();render()}
+  else if(k==='adduser'){if(S.users.some(u=>u.empNo===d.emp)){toast('الرقم الوظيفي موجود');return}const id=+d.emp||Date.now();const salt='s'+id;S.users.push({id,empNo:d.emp,name:d.name,role:d.role,active:true,mobile:d.mobile,salt,pw:await hash(d.pw,salt)});log('user.add',d.emp);save();render()}
+  else if(k==='compose'){const m=msg({toRoles:[d.to],subject:d.subject,body:d.body});notify({roles:[d.to]},'رسالة جديدة '+m.ref+': '+d.subject,null);modal=null;save();flash='أُرسلت الرسالة '+m.ref;render()}
+});
+function msg(o){const m={ref:nid('M','M'),from:ME.id,fromName:ME.name,date:now(),toRoles:[],...o};S.messages.unshift(m);log('message.send',m.ref);return m}
+document.addEventListener('change',e=>{if(e.target.id==='branch'){['B','C','D'].forEach(x=>document.getElementById('b'+x).hidden=e.target.value!==x)}});
+function after(){const c=document.getElementById('sig');if(!c)return;const r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext('2d');x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#0f172a';let dr=false;const pt=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))};c.onpointermove=e=>{if(!dr)return;x.lineTo(...pt(e));x.stroke();c._d=true};c.onpointerup=()=>dr=false}
+(async()=>{let d=load();if(!d||d.v!==1)d=await seed();S=d;S0=await seed().catch(()=>S);S0={users:S.users.map(u=>({empNo:u.empNo,role:u.role}))};save();render()})();
+</script>
+</body>
+</html>
